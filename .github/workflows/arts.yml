@@ -1,0 +1,31 @@
+name: testing my artifacts
+
+on: 
+    workflow_dispatch:
+jobs:
+    artifact-producer:
+        name: produce artifact
+        runs-on: ubuntu-latest
+        steps:
+            - name: Create artifact file
+              run: |
+                echo "I have been doing github actions today" > artifact.txt
+                echo "generated $(date)" >> artifact.txt 
+                
+            - name: Upload artifact
+              uses: actions/upload-artifact@v3
+              with:
+                name: my-artifact   
+                path: artifact.txt
+    artifact-consumer:
+        name: consume artifact
+        runs-on: ubuntu-latest
+        needs: artifact-producer
+        steps:
+            - name: Download artifact
+              uses: actions/download-artifact@v3
+              with:
+                name: my-artifact
+            
+            - name: Display artifact content
+              run: cat artifact.txt
