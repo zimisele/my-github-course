@@ -1,0 +1,13 @@
+name: testing my workflow
+
+on:
+    pull_request:
+        types: 
+          - opened
+          - synchronize
+          - reopened
+jobs:
+    test:
+        runs-on: ubuntu-latest
+        steps:
+            - run: echo "This is a test workflow"
