@@ -1,7 +1,9 @@
 name: testing my artifacts
 
 on: 
-    workflow_dispatch:
+    push:
+        branches:
+            - main
 jobs:
     artifact-producer:
         name: produce artifact
