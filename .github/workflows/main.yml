@@ -1,0 +1,32 @@
+name: Workflow, Job, and Step 
+
+on: 
+    workflow_dispatch:
+
+jobs:
+    job1:
+        runs-on: ubuntu-latest
+        steps:
+            - run: echo "a job consists of steps"
+            - run: echo "one or more steps"
+            - run: echo "which run sequentially"
+            - run: echo "within the same compte environment"
+    job2:
+        runs-on: ubuntu-latest
+        steps:
+            - run: echo "Multiple jobs can run in parallel"
+    job3:
+        runs-on: ubuntu-latest
+        needs:
+            - job1
+            - job2
+        steps:
+            - run: echo "They can also depend on one another"
+    job4:
+        runs-on: ubuntu-latest
+        needs: 
+            - job2
+            - job3
+        steps:
+            - run: echo ".. to form a directed acyclic graph of (DAG)"
+        
