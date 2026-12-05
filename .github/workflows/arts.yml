@@ -3,7 +3,7 @@ name: testing my artifacts
 on: 
     push:
         branches:
-            - main
+            - master
 jobs:
     artifact-producer:
         name: produce artifact
